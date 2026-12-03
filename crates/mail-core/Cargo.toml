@@ -1,0 +1,11 @@
+[package]
+name = "mail-core"
+description = "Renders Yii 1 mail views with stubbed framework classes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror = "2"

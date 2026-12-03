@@ -1,0 +1,6 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+# Local state of debug builds and the dev server: your paths, constants, and fixtures.
+workspace/

@@ -1,0 +1,26 @@
+{
+  "templatesDir": null,
+  "layout": "builtin",
+  "language": "de",
+  "messagesDir": null,
+  "baseUrl": "https://portal.sharc.localhost",
+  "php": "php",
+  "theme": {
+    "email": {
+      "contentfontcolor": "#FFFFFF",
+      "contentlinkcolor": "#FFFFFF",
+      "footerfontcolor": "#adadad",
+      "headerbackgroundcolor": "#0090D7",
+      "footerbackgroundcolor": "#0090D7",
+      "footertablecolor": "#1b1b1b",
+      "contentbackgroundcolor": "#1b1b1b"
+    }
+  },
+  "constants": {
+    "SHARC_SUPPORT_EMAIL": "support@sharc-download.de"
+  },
+  "classConstants": {},
+  "params": {},
+  "models": {},
+  "aliases": {}
+}

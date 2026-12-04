@@ -45,6 +45,15 @@ export interface FixtureText {
   saved: boolean;
 }
 
+/** A JPG written by the export. Width and height are in pixels, twice the CSS size. */
+export interface ExportedImage {
+  path: string;
+  width: number;
+  height: number;
+  /** The mail is taller than the browser window and was cut off. */
+  truncated: boolean;
+}
+
 /** "stub" marks a value the fixture or settings don't provide. */
 export type IssueLevel = "error" | "warning" | "notice" | "deprecated" | "stub";
 

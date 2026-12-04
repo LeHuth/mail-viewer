@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watch } from "vue";
-import { Braces, ChevronRight, Maximize2, Monitor, RotateCw, Smartphone, X } from "lucide-vue-next";
+import { Braces, ChevronRight, ImageDown, Maximize2, Monitor, RotateCw, Smartphone, X } from "lucide-vue-next";
 import DraftsView from "./views/DraftsView.vue";
 import AppSidebar from "./components/AppSidebar.vue";
 import EmptyState from "./components/EmptyState.vue";
@@ -9,6 +9,7 @@ import SourceView from "./views/SourceView.vue";
 import SettingsView from "./views/SettingsView.vue";
 import {
   errorMessage,
+  exportJpg,
   refreshDrafts,
   refreshStatus,
   refreshTemplates,
@@ -116,6 +117,9 @@ onMounted(async () => {
         </div>
         <span class="spacer" />
         <button class="icon-button" title="Render again" @click="render"><RotateCw :size="13" /></button>
+        <button class="pill" :disabled="state.exporting" title="Save the preview as a JPG" @click="exportJpg">
+          <ImageDown :size="13" /> {{ state.exporting ? "Saving…" : "JPG" }}
+        </button>
         <button class="pill" :class="{ active: state.fixtureOpen }" @click="state.fixtureOpen = !state.fixtureOpen">
           <Braces :size="13" /> Fixture
         </button>

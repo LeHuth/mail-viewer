@@ -33,6 +33,7 @@ pub struct RenderRequest {
     pub theme: Value,
     pub constants: Value,
     pub class_constants: Value,
+    pub static_methods: Value,
     pub params: Value,
     pub models: Value,
     pub variables: Value,

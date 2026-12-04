@@ -25,7 +25,7 @@ final class Harness
     /** @var array<string, true> real files whose drafts were included */
     private static array $usedDrafts = [];
 
-    /** Assoc-array view of the request: theme, constants, params, classConstants. */
+    /** Assoc-array view of the request: theme, constants, params, classConstants, staticMethods. */
     public static array $config = [];
     /** Object view of the request: variables and models keep the object/array distinction of the JSON. */
     public static ?object $data = null;
@@ -407,9 +407,17 @@ abstract class StubClass
         return new StubFinder($className ?? static::class);
     }
 
+    /** Returns `staticMethods[class][method]` from the settings, whatever the arguments. */
     public static function __callStatic(string $name, array $arguments): mixed
     {
-        Harness::warn(static::class . "::$name() is not stubbed; it returned null");
+        $methods = Harness::$config['staticMethods'][static::class] ?? [];
+        if (is_array($methods) && array_key_exists($name, $methods)) {
+            return $methods[$name];
+        }
+        Harness::warn(
+            static::class . "::$name() is not stubbed; it returned null",
+            Harness::fix('settings', ['staticMethods', static::class, $name], $name)
+        );
         return null;
     }
 

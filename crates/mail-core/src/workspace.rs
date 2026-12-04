@@ -39,6 +39,8 @@ pub struct Settings {
     pub theme: Value,
     pub constants: Value,
     pub class_constants: Value,
+    /// Return values of static calls on stubbed classes: `staticMethods[class][method]`.
+    pub static_methods: Value,
     pub params: Value,
     /// Model records for every template; a fixture's `models` override them per class.
     pub models: Value,
@@ -46,6 +48,8 @@ pub struct Settings {
     pub aliases: Value,
     /// The bearer token that the MCP endpoint requires.
     pub mcp_token: Option<String>,
+    /// The Chromium-based browser that JPG export runs headless; None looks for one on the PATH.
+    pub browser: Option<String>,
 }
 
 impl Default for Settings {
@@ -60,10 +64,12 @@ impl Default for Settings {
             theme: Value::Null,
             constants: Value::Null,
             class_constants: Value::Null,
+            static_methods: Value::Null,
             params: Value::Null,
             models: Value::Null,
             aliases: Value::Null,
             mcp_token: None,
+            browser: None,
         }
     }
 }

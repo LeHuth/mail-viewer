@@ -226,3 +226,31 @@ fn language_placeholder_picks_the_template_of_the_language() {
     assert_eq!(default_html, json!("pt template"));
     assert_eq!(english_html, json!("en template"));
 }
+
+#[test]
+fn static_calls_return_their_value_from_the_settings() {
+    if !php_available() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("mail-viewer-static-test-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("template.php"), "<?php echo Trailer::fsk2String(12);").unwrap();
+    let session = Session::open(Workspace::open(&dir.join("workspace")).unwrap()).unwrap();
+    session.handle("setTemplatesDir", json!({ "path": dir })).unwrap();
+    session.handle("setSetting", json!({ "path": ["layout"], "value": "none" })).unwrap();
+    let render = || session.handle("render", json!({ "template": "template.php" })).unwrap();
+
+    let unstubbed = render();
+    session
+        .handle("setSetting", json!({ "path": ["staticMethods", "Trailer", "fsk2String"], "value": "12 anos" }))
+        .unwrap();
+    let stubbed = render();
+    std::fs::remove_dir_all(&dir).unwrap();
+
+    assert_eq!(
+        unstubbed["warnings"][0]["fix"],
+        json!({ "target": "settings", "path": ["staticMethods", "Trailer", "fsk2String"], "value": "fsk2String" })
+    );
+    assert_eq!(stubbed["warnings"], json!([]));
+    assert_eq!(stubbed["html"], json!("12 anos"));
+}

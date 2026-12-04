@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { DraftDetail, DraftSummary, FixtureText, RenderOutput, Status, TemplateEntry } from "./types";
+import type { DraftDetail, DraftSummary, ExportedImage, FixtureText, RenderOutput, Status, TemplateEntry } from "./types";
 
 export const isTauri = "__TAURI_INTERNALS__" in window;
 
@@ -28,6 +28,8 @@ export const api = {
   saveFixture: (template: string, text: string) => call<null>("saveFixture", { template, text }),
   render: (template: string, language: string | null, fixture: string, useDrafts: boolean) =>
     call<RenderOutput>("render", { template, language, fixture, useDrafts }),
+  exportJpg: (template: string, language: string | null, fixture: string, useDrafts: boolean, width: number, path: string) =>
+    call<ExportedImage>("exportJpg", { template, language, fixture, useDrafts, width, path }),
   getSettings: () => call<{ text: string }>("getSettings"),
   saveSettings: (text: string) => call<null>("saveSettings", { text }),
   setSetting: (path: string[], value: unknown) => call<null>("setSetting", { path, value }),

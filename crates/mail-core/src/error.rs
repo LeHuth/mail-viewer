@@ -38,6 +38,12 @@ pub enum Error {
     Php(String),
     #[error("rendering took longer than {0} seconds and was stopped")]
     RenderTimeout(u64),
+    #[error("no Chromium-based browser found (Chrome, Chromium or Edge); set browser in the settings")]
+    NoBrowser,
+    #[error("JPG export failed: {0}")]
+    Export(String),
+    #[error("the browser took longer than {0} seconds and was stopped")]
+    ExportTimeout(u64),
     #[error("unknown command {0}")]
     UnknownCommand(String),
     #[error("invalid arguments for {command}: {source}")]

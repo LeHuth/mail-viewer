@@ -20,7 +20,9 @@
     "SHARC_SUPPORT_EMAIL": "support@sharc-download.de"
   },
   "classConstants": {},
+  "staticMethods": {},
   "params": {},
   "models": {},
-  "aliases": {}
+  "aliases": {},
+  "browser": null
 }

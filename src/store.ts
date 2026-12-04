@@ -1,6 +1,7 @@
 import { computed, reactive } from "vue";
 import { api } from "./api";
 import { pickFolder } from "./pickFolder";
+import { pickSavePath } from "./pickSavePath";
 import type { DraftSummary, Fix, RenderOutput, Status, TemplateEntry } from "./types";
 
 export type View = "preview" | "source" | "drafts" | "settings";
@@ -25,6 +26,7 @@ export const state = reactive({
   /** A failure before PHP produced output, such as an invalid fixture or a timeout. */
   renderError: null as string | null,
   rendering: false,
+  exporting: false,
   notice: null as string | null,
 });
 
@@ -110,6 +112,29 @@ export async function render() {
     if (request === latestRender) state.renderError = errorMessage(error);
   } finally {
     if (request === latestRender) state.rendering = false;
+  }
+}
+
+/** Browser window width of the JPG export per frame width; the mail itself is at most 650 px wide. */
+const exportWidths: Record<FrameWidth, number> = { desktop: 800, mobile: 375, fill: 800 };
+
+/** Saves the preview as a JPG, rendered by a headless browser with the editor's fixture. */
+export async function exportJpg() {
+  const template = state.selected;
+  if (!template || fixtureError.value || state.exporting) return;
+  const name = template.replace(/\.php$/, "").split("/").pop() ?? "mail";
+  const path = await pickSavePath(`${name}${state.language ? `-${state.language}` : ""}.jpg`);
+  if (!path) return;
+  state.exporting = true;
+  try {
+    const width = exportWidths[state.frameWidth];
+    const image = await api.exportJpg(template, state.language, state.fixture.text, state.useDrafts, width, path);
+    const cut = image.truncated ? " The mail is longer than the export window, so its end is cut off." : "";
+    state.notice = `Saved ${image.path} (${image.width} × ${image.height} px).${cut}`;
+  } catch (error) {
+    state.notice = errorMessage(error);
+  } finally {
+    state.exporting = false;
   }
 }
 

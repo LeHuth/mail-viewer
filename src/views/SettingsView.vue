@@ -43,8 +43,10 @@ const keys: [string, string][] = [
   ["theme", "The ThemeStyle defaults (dcwms ThemeStyle.php). params.design[group][key] overrides them, as in dcwms."],
   ["constants", "Global constants such as SHARC_SUPPORT_EMAIL."],
   ["classConstants", "Constants of model classes, such as Trailer::TYPE_AUTO_TRAILER."],
+  ["staticMethods", "Return values of static calls on model classes, such as Trailer::fsk2String, whatever the arguments."],
   ["params", "Yii::app()->params."],
   ["models", "Model records for every template; a fixture's models replace them per class."],
+  ["browser", "Chromium-based browser (Chrome, Chromium, Edge) that the JPG export runs headless. null looks for one on the PATH."],
   ["mcpToken", "The bearer token of the MCP endpoint. Generated on first start; change it to lock out an old Claude Code config."],
   [
     "aliases",

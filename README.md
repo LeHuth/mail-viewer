@@ -24,6 +24,9 @@ templates, keeps the fixtures, and runs PHP. Vue only shows what Rust returns.
 - **Live reload**: when a template, a partial, the fixture, the layout, or the
   settings change on disk, the preview renders again.
 - **HTML**: the rendered HTML, to copy into a mail tester.
+- **JPG export**: in the preview, click **JPG** to save the mail as an image, as
+  a headless browser renders it at the frame width (800 px, or 375 px on
+  mobile), at twice the resolution. Mails taller than 7,500 px are cut off.
 - **Drafts**: edits that Claude Code made through the MCP server, each with a
   diff and **Apply** or **Discard**. For details, see
   [Edit with Claude Code](#edit-with-claude-code).
@@ -49,6 +52,8 @@ templates, keeps the fixtures, and runs PHP. Vue only shows what Rust returns.
 - Rust (stable).
 - Node.js 22 or later.
 - PHP 8.1 or later on the `PATH`, or set `php` in the settings.
+- For the JPG export only: Chrome, Chromium, or Edge on the `PATH`, or set
+  `browser` in the settings.
 - The Tauri 2 system dependencies for your platform. For more information, see
   [Tauri prerequisites](https://tauri.app/start/prerequisites/).
 
@@ -210,7 +215,7 @@ back to `contentBackgroundColor`.
 | `ThemeStyle::get` | `params.design[group][key]`, else `theme[group][key]` regardless of case, else `contentBackgroundColor`, like dcwms' `ThemeStyle`. |
 | `$this` | `renderPartial` and `render` (relative to the template, then to the templates folder), `createUrl`, `createAbsoluteUrl`. |
 | `renderInternal`, `renderFile` | On any stub object, such as a `new CController(…)`: render the view file at that path with the given data. |
-| Any other class | Generated on first use, with the constants from `classConstants`. Static and instance calls return `null` with a warning. |
+| Any other class | Generated on first use, with the constants from `classConstants`. A static call returns its value from `staticMethods[class][method]`, whatever the arguments; other static calls and all instance calls return `null` with a warning. |
 
 An undefined global constant stops rendering, because PHP treats it as an error.
 Add it under `constants`.

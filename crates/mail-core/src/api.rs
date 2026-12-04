@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 use crate::error::{Error, Result};
 use crate::fixture::{fixture_skeleton, parse_fixture};
 use crate::render::{RenderOutput, RenderRequest, Renderer};
+use crate::snapshot::ExportArgs;
 use crate::workspace::{Layout, TemplateEntry, Workspace};
 
 pub struct Session {
@@ -151,6 +152,10 @@ impl Session {
                 let args: RenderArgs = parse(command, args)?;
                 to_json(self.render(args)?)
             }
+            "exportJpg" => {
+                let args: ExportArgs = parse(command, args)?;
+                to_json(self.export_jpg(args)?)
+            }
             "getSettings" => Ok(json!({ "text": self.workspace.settings_text()? })),
             "saveSettings" => {
                 let args: TextArgs = parse(command, args)?;
@@ -275,6 +280,7 @@ impl Session {
             theme: settings.theme.clone(),
             constants: settings.constants.clone(),
             class_constants: settings.class_constants.clone(),
+            static_methods: settings.static_methods.clone(),
             params: settings.params.clone(),
             models: merge_objects(settings.models.clone(), fixture.models),
             variables: fixture.variables,
